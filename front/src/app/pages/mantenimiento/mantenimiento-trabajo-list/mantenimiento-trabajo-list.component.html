@@ -1,0 +1,81 @@
+<div class="container py-3">
+  <div class="card mb-3">
+    <div class="card-body">
+      <h2 class="h5 mb-3">Busqueda de trabajos</h2>
+
+      <form class="row g-3" aria-label="Busqueda de trabajos">
+        <div class="col-12 col-md-6">
+          <label for="filtroPersonaTrabajo" class="form-label">Persona</label>
+          <input id="filtroPersonaTrabajo" type="text" class="form-control" placeholder="Ingrese nombre de la persona" [(ngModel)]="filtroPersona" name="filtroPersonaTrabajo" />
+        </div>
+
+        <div class="col-12 col-md-6">
+          <label for="filtroEmpresaTrabajo" class="form-label">Empresa</label>
+          <input id="filtroEmpresaTrabajo" type="text" class="form-control" placeholder="Ingrese empresa" [(ngModel)]="filtroEmpresa" name="filtroEmpresaTrabajo" />
+        </div>
+
+        <div class="col-12 d-flex justify-content-end gap-2">
+          <button type="button" class="btn btn-primary" (click)="buscarTrabajos()">Buscar</button>
+          <button type="button" class="btn btn-outline-secondary" (click)="limpiarBusqueda()">Limpiar</button>
+          <a class="btn btn-outline-primary" routerLink="/persona">Personas</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-body table-wrapper">
+      <div class="table-responsive">
+        <table class="table table-bordered table-striped">
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Persona</th>
+              <th scope="col">Empresa</th>
+              <th scope="col">Cargo</th>
+              <th scope="col">Entrada</th>
+              <th scope="col">Salida</th>
+              <th scope="col">Estado</th>
+              <th scope="col">
+                <button type="button" class="btn btn-primary" (click)="abrirAgregar()">Agregar</button>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (trabajo of trabajos(); track trabajo.id) {
+            <tr>
+              <td>{{ trabajo.id }}</td>
+              <td>{{ obtenerNombrePersona(trabajo.idPersona) }}</td>
+              <td>{{ trabajo.empresa }}</td>
+              <td>{{ trabajo.cargo }}</td>
+              <td>{{ trabajo.horaEntrada }}</td>
+              <td>{{ trabajo.horaSalida }}</td>
+              <td>{{ trabajo.estado ? 'Activo' : 'Inactivo' }}</td>
+              <td>
+                <button type="button" class="btn btn-sm btn-warning me-2" (click)="abrirEditar(trabajo)">Editar</button>
+                <button type="button" class="btn btn-sm btn-danger" (click)="eliminarTrabajo(trabajo)">Eliminar</button>
+              </td>
+            </tr>
+            } @empty {
+            <tr>
+              <td colspan="8" class="text-center">{{ busquedaRealizada ? 'No hay registros para mostrar.' : 'Realiza una busqueda para ver resultados.' }}</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  @if (mostrarModal) {
+  <div class="modal-backdrop-custom" (click)="cerrarModal()"></div>
+  <div class="modal-custom" role="dialog" aria-modal="true" aria-label="Ventana de edicion de trabajo">
+    <app-mantenimiento-trabajo-editar
+      [trabajo]="trabajoSeleccionado"
+      [modo]="modoEdicion"
+      (cancelado)="cerrarModal()"
+      (guardado)="onGuardado()"
+    />
+  </div>
+  }
+</div>

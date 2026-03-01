@@ -1,0 +1,54 @@
+<div class="card border-0">
+  <div class="card-header bg-white">
+    <h3 class="h5 mb-0">{{ modo() === 'editar' ? 'Editar trabajo' : 'Agregar trabajo' }}</h3>
+  </div>
+
+  <div class="card-body">
+    <form [formGroup]="form" class="row g-3" (ngSubmit)="onGuardar()">
+      <div class="col-12 col-md-6">
+        <label for="idPersonaTrabajo" class="form-label">Persona</label>
+        <select id="idPersonaTrabajo" class="form-select" formControlName="idPersona">
+          <option [value]="0">Seleccione una persona</option>
+          @for (persona of personas; track persona.id) {
+          <option [value]="persona.id">{{ nombrePersona(persona.id) }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="empresa" class="form-label">Empresa</label>
+        <input id="empresa" type="text" class="form-control" formControlName="empresa" />
+      </div>
+
+      <div class="col-12">
+        <label for="cargo" class="form-label">En que trabaja / cargo</label>
+        <input id="cargo" type="text" class="form-control" formControlName="cargo" />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="horaEntrada" class="form-label">Hora de entrada</label>
+        <input id="horaEntrada" type="time" class="form-control" formControlName="horaEntrada" />
+      </div>
+
+      <div class="col-12 col-md-6">
+        <label for="horaSalida" class="form-label">Hora de salida</label>
+        <input id="horaSalida" type="time" class="form-control" formControlName="horaSalida" />
+        @if (form.controls.horaSalida.errors?.['invalidRange']) {
+        <div class="invalid-feedback d-block">La hora de salida debe ser mayor que la hora de entrada.</div>
+        }
+      </div>
+
+      <div class="col-12">
+        <div class="form-check">
+          <input id="estadoTrabajo" type="checkbox" class="form-check-input" formControlName="estado" />
+          <label class="form-check-label" for="estadoTrabajo">Trabajo activo</label>
+        </div>
+      </div>
+
+      <div class="col-12 d-flex justify-content-end gap-2 mt-2">
+        <button type="button" class="btn btn-outline-secondary" (click)="onCancelar()">Cancelar</button>
+        <button type="submit" class="btn btn-primary" [disabled]="cargando">{{ cargando ? 'Guardando...' : 'Guardar' }}</button>
+      </div>
+    </form>
+  </div>
+</div>
